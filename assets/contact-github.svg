@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="206" height="60" viewBox="0 0 206 60" role="img" aria-label="Visit GitHub" font-family="Segoe UI,Arial,sans-serif" data-asset="contact-github"><title>Visit GitHub</title><defs>
+    <linearGradient id="contact-github-bg" x2="1" y2="1"><stop stop-color="#141024" /><stop offset=".6" stop-color="#0D0A20" /><stop offset="1" stop-color="#030014" /></linearGradient>
+    <radialGradient id="contact-github-light"><stop stop-color="#CCFF00" stop-opacity=".055" class="ambient" style=";--delay:0s" /><stop offset="1" stop-color="#CCFF00" stop-opacity="0" /></radialGradient>
+    <radialGradient id="contact-github-violet"><stop stop-color="#66637B" stop-opacity=".055" class="ambient" style=";--delay:0s" /><stop offset="1" stop-color="#66637B" stop-opacity="0" /></radialGradient>
+    <linearGradient id="contact-github-area" x2="0" y2="1"><stop stop-color="#CCFF00" stop-opacity=".28" /><stop offset="1" stop-color="#CCFF00" stop-opacity="0" /></linearGradient>
+    <pattern id="contact-github-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#CCFF00" stroke-opacity=".045" /></pattern>
+    <clipPath id="contact-github-frame"><rect x="1" y="1" width="204" height="58" rx="10" /></clipPath>
+    <style>
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes light{0%,100%{stroke-opacity:.2}50%{stroke-opacity:.8}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes enter{from{opacity:0}to{opacity:1}}
+@keyframes construct{from{transform:scaleY(.01)}to{transform:scaleY(1)}}
+@keyframes draw{from{stroke-dasharray:0 var(--length,1000)}}
+@keyframes mask{from{width:0}to{width:var(--width)}}
+@keyframes ambient{0%,100%{stop-opacity:.035}50%{stop-opacity:.10}}
+@keyframes role{0%,20%{opacity:1}22%,100%{opacity:0}}
+@keyframes decode{0%,1%{opacity:.7}4%,100%{opacity:0}}
+@keyframes perimeter{to{stroke-dashoffset:-1400}}
+.pulse{animation:pulse var(--duration,4s) ease-in-out var(--delay,0s) infinite}
+.light{animation:light var(--duration,5s) ease-in-out var(--delay,0s) infinite}
+.orbit{transform-origin:716px 198px;animation:orbit var(--duration,16s) linear infinite}
+.reverse{animation-direction:reverse}
+.enter{animation:enter 1.6s cubic-bezier(.16,1,.3,1) var(--delay,0s) backwards}
+.build{transform-origin:0px var(--base);animation:construct 1.2s cubic-bezier(.16,1,.3,1) var(--delay,0s) backwards}
+.draw{animation:draw var(--duration,2.4s) ease-out var(--delay,0s) backwards}
+.mask{animation:mask 1.4s cubic-bezier(.16,1,.3,1) var(--delay,0s) backwards}
+.ambient{animation:ambient 16s ease-in-out infinite}
+.role{animation:role 16s linear var(--delay,0s) infinite}
+.decode{animation:decode 16s linear var(--delay,0s) infinite}
+.perimeter{animation:perimeter 9s linear var(--delay,0s) infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.particle,.decode{display:none!important}}
+</style><path id="contact-github-glyph-0" d="M728.67 -30Q584.33 -30 462 20.67Q339.67 71.33 249.67 168Q159.67 264.67 109.83 403.83Q60 543 60 720Q60 952.67 145 1120.5Q230 1288.33 380.83 1378.83Q531.67 1469.33 728.67 1469.33Q982.67 1469.33 1134.33 1351.17Q1286 1233 1341.33 1024.67L1128.67 986.67Q1085.33 1115.67 987.33 1192.83Q889.33 1270 740.67 1270.67Q587.67 1272 486.17 1203.17Q384.67 1134.33 333.67 1009.67Q282.67 885 282 720Q281.33 555 332.33 431.67Q383.33 308.33 485.5 239.17Q587.67 170 740.67 168.67Q864.33 167.33 952.67 214.5Q1041 261.67 1093.17 354Q1145.33 446.33 1160 580H880V748H1382Q1384.33 730 1385.17 700.67Q1386 671.33 1386 663.33Q1386 462.67 1309 305.83Q1232 149 1085.17 59.5Q938.33 -30 728.67 -30Z" /><path id="contact-github-glyph-1" d="M160 1257.33V1460H369.33V1257.33ZM160 0V1080H369.33V0Z" /><path id="contact-github-glyph-2" d="M758 0Q656.33 -20 558.33 -16.83Q460.33 -13.67 383.33 21.17Q306.33 56 266.67 131.33Q232 198.33 229.67 267.5Q227.33 336.67 227.33 424.67V1380H436.67V435.33Q436.67 370 438.17 322Q439.67 274 458.67 241.33Q494.67 179.33 573.33 170.5Q652 161.67 758 177.33ZM20 912V1080H758V912Z" /><path id="contact-github-glyph-3" d="M140 0V1440H349.33V819.33H1069.33V1440H1278.67V0H1069.33V622H349.33V0Z" /><path id="contact-github-glyph-4" d="M547.33 -29.33Q435.33 -29.33 359.17 7Q283 43.33 235.5 101.83Q188 160.33 163 229Q138 297.67 129 363.83Q120 430 120 480V1080H332V549.33Q332 486.33 342.5 419.67Q353 353 382.33 295.83Q411.67 238.67 465.17 203.67Q518.67 168.67 604.67 168.67Q661 168.67 710.83 187.5Q760.67 206.33 798.33 247.33Q836 288.33 857.67 355.33Q879.33 422.33 879.33 518L1009.33 469.33Q1009.33 322.33 954.33 209.83Q899.33 97.33 796.17 34Q693 -29.33 547.33 -29.33ZM904 0V312H879.33V1080H1090V0Z" /><path id="contact-github-glyph-5" d="M647.33 -30Q492.33 -30 387 45.33Q281.67 120.67 227.83 249.83Q174 379 174 540.67Q174 703.33 227.67 832.17Q281.33 961 385.83 1035.5Q490.33 1110 643.33 1110Q795 1110 905.5 1035.5Q1016 961 1076 832.33Q1136 703.67 1136 540.67Q1136 378.67 1076.33 249.5Q1016.67 120.33 907.17 45.17Q797.67 -30 647.33 -30ZM138.67 0V1440H349.33V776.67H324.67V0ZM618 159.33Q718.33 159.33 783.83 210Q849.33 260.67 881.67 347.17Q914 433.67 914 540.67Q914 646.67 881.5 732.83Q849 819 782 869.83Q715 920.67 611.33 920.67Q512.67 920.67 449.17 872.67Q385.67 824.67 355.17 738.83Q324.67 653 324.67 540.67Q324.67 429 355 342.83Q385.33 256.67 450.17 208Q515 159.33 618 159.33Z" /></defs><rect x="1" y="1" width="204" height="58" rx="10" fill="url(#contact-github-bg)" stroke="#242035" /><g clip-path="url(#contact-github-frame)"><ellipse cx="180" cy="0" rx="500" ry="240" fill="url(#contact-github-light)" /><ellipse cx="850" cy="60" rx="350" ry="220" fill="url(#contact-github-violet)" /><g transform="translate(16 18) scale(1)" fill="none" stroke="#CCFF00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="light" style=";--delay:-2s"><rect x="4" y="3" width="16" height="18" rx="3" /><path d="M8 3v18M12 8h4M12 12h4" /></g><g fill="#F4F4F8" data-text="GitHub" aria-label="GitHub" data-font="Manrope"><title>GitHub</title><use href="#contact-github-glyph-0" transform="translate(53.000 36.000) scale(0.008000 -0.008000)" /><use href="#contact-github-glyph-1" transform="translate(64.568 36.000) scale(0.008000 -0.008000)" /><use href="#contact-github-glyph-2" transform="translate(68.803 36.000) scale(0.008000 -0.008000)" /><use href="#contact-github-glyph-3" transform="translate(75.560 36.000) scale(0.008000 -0.008000)" /><use href="#contact-github-glyph-4" transform="translate(86.909 36.000) scale(0.008000 -0.008000)" /><use href="#contact-github-glyph-5" transform="translate(96.749 36.000) scale(0.008000 -0.008000)" /></g><path d="M174 22h12v12m0-12-14 14" fill="none" stroke="#CCFF00" /></g></svg>

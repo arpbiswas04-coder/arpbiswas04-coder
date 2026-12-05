@@ -1,0 +1,54 @@
+name: Render developer dashboard
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 18 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: profile-render
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install pinned generator dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Verify bundled fonts and licenses
+        run: python scripts/setup_fonts.py
+      - name: Run regression tests
+        run: python -m unittest discover -s scripts -p "test_*.py"
+      - name: Require profile-read authentication
+        env:
+          PROFILE_READ_TOKEN: ${{ secrets.PROFILE_READ_TOKEN }}
+        run: |
+          if [ -z "$PROFILE_READ_TOKEN" ]; then
+            echo '::error::Configure PROFILE_READ_TOKEN with access to the public profile GraphQL query. The repository GITHUB_TOKEN is used only for pushing.'
+            exit 1
+          fi
+      - name: Generate and validate live API values
+        run: python scripts/validate_live.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_READ_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+      - name: Validate final generated assets
+        run: python -m unittest discover -s scripts -p "test_*.py"
+      - name: Commit only changed generated assets
+        run: |
+          git add README.md assets/
+          if git diff --cached --quiet -- assets/; then
+            echo 'Generated assets are unchanged; no commit needed.'
+            exit 0
+          fi
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh developer dashboard'
+            git push
+          fi
