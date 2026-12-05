@@ -1,0 +1,5 @@
+
+# Preserve exact bytes of checksum-protected assets
+vendor/fonts/*.ttf -text
+vendor/fonts/*.otf -text
+vendor/fonts/*-OFL.txt -text
