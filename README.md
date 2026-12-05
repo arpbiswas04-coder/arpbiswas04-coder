@@ -1,28 +1,170 @@
-# About Me:
-Hi, I'm Arpan Biswas — a Computer Science undergraduate specializing in Artificial Intelligence and Machine Learning at Haldia Institute of Technology.
 
-I'm interested in building intelligent systems that go beyond prototypes and turn ideas into applications people can actually use. My work sits mainly at the intersection of AI/ML, Generative AI, and full-stack development, and I enjoy taking projects from an initial idea all the way to a working product.
+<!-- ==================== HEADER ==================== -->
 
-A lot of my learning happens through building. Hackathons have been a major part of that journey — they've pushed me to work on problems across satellite imagery, intelligent agents, computer vision, tourism platforms, and other real-world domains. More importantly, they've taught me how to build under constraints, make technical decisions quickly, collaborate with a team, and communicate an idea clearly.
+<div align="center">
 
-I'm particularly interested in Generative AI and agentic systems — applications where AI can understand context, reason, interact with tools, and make meaningful decisions rather than simply generate responses. At the same time, I'm strengthening my foundations in machine learning, backend development, APIs, databases, deployment, and software engineering.
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:071316,50:0D4545,100:16A085&height=230&section=header&text=Arpan%20Biswas&fontSize=55&fontColor=E0FFF5&animation=fadeIn&fontAlignY=38&desc=AI%20%2F%20ML%20Developer%20%7C%20Building%20Intelligent%20Systems&descAlignY=60&descSize=16"/>
 
-I'm still learning, still experimenting, and still figuring out what I can build next.
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=19&duration=3000&pause=1000&color=5EEAD4&center=true&vCenter=true&width=650&lines=Artificial+Intelligence+%26+Machine+Learning;Generative+AI+%26+Agentic+Systems;Building+Intelligent+Applications;From+Ideas+to+Real-World+Products" />
 
-### What I'm Focused On
+<br/>
 
-- Generative AI and Agentic AI
-- Machine Learning and Applied AI
-- Full-Stack AI Applications
-- APIs, Backend Systems and Deployment
-- Building and shipping real-world projects
+<a href="https://arpan-portfolio-snowy.vercel.app/">
+<img src="https://img.shields.io/badge/PORTFOLIO-0D3335?style=for-the-badge&logo=vercel&logoColor=5EEAD4"/>
+</a>
+<a href="https://www.linkedin.com/in/arpan-biswas-1576a7387">
+<img src="https://img.shields.io/badge/LINKEDIN-0D3335?style=for-the-badge&logo=linkedin&logoColor=5EEAD4"/>
+</a>
+<a href="https://github.com/arpbiswas04-coder">
+<img src="https://img.shields.io/badge/GITHUB-0D3335?style=for-the-badge&logo=github&logoColor=5EEAD4"/>
+</a>
 
-# Tech Stack:
-![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![Google Cloud](https://img.shields.io/badge/GoogleCloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white) ![Render](https://img.shields.io/badge/Render-%46E3B7.svg?style=for-the-badge&logo=render&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-%23039BE5.svg?style=for-the-badge&logo=firebase) ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=for-the-badge&logo=Matplotlib&logoColor=black) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=for-the-badge&logo=PyTorch&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![Scipy](https://img.shields.io/badge/SciPy-%230C55A5.svg?style=for-the-badge&logo=scipy&logoColor=%white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-%23FF6F00.svg?style=for-the-badge&logo=TensorFlow&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-a08021?style=for-the-badge&logo=firebase&logoColor=ffcd34) ![OpenCV](https://img.shields.io/badge/opencv-%23white.svg?style=for-the-badge&logo=opencv&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)
-# GitHub Stats:
-![](https://github-readme-stats.shion.dev/api?username=arpbiswas04-coder&theme=graywhite&hide_border=false&include_all_commits=true&count_private=false)<br/>
-![](https://streak-stats.demolab.com/?user=arpbiswas04-coder&theme=graywhite&hide_border=false)<br/>
-![](https://github-readme-stats.shion.dev/api/top-langs/?username=arpbiswas04-coder&theme=graywhite&hide_border=false&include_all_commits=true&count_private=false&layout=compact)
+<br/><br/>
+
+<img src="https://komarev.com/ghpvc/?username=arpbiswas04-coder&label=PROFILE+VISITORS&color=168C80&style=flat-square"/>
+
+</div>
 
 ---
 
+## `01` — Developer Identity
+
+```yaml
+name: Arpan Biswas
+education: Haldia Institute of Technology
+specialization: Artificial Intelligence & Machine Learning
+
+interests:
+  - Generative AI
+  - Agentic AI Systems
+  - Applied Machine Learning
+  - Full-Stack AI Applications
+  - Backend Engineering
+
+mission: Turning intelligent ideas into real-world products.
+status: Learning. Experimenting. Building.
+```
+
+I am a Computer Science undergraduate specializing in AI and ML,
+passionate about building intelligent systems that go beyond
+prototypes and solve real-world problems.
+
+My interests lie at the intersection of artificial intelligence,
+software engineering, and product development.
+
+---
+
+## `02` — The City I Built This Year
+
+<div align="center">
+
+<img width="100%" src="https://raw.githubusercontent.com/arpbiswas04-coder/arpbiswas04-coder/main/profile-3d-contrib/profile-night-green.svg" alt="3D Contribution City"/>
+
+<sub>Every building is a day. Every contribution is progress.</sub>
+
+</div>
+
+---
+
+## `03` — Profile Signal
+
+<div align="center">
+
+<img width="49%" src="https://github-readme-stats.vercel.app/api?username=arpbiswas04-coder&show_icons=true&hide_border=false&border_color=205B57&bg_color=0B191D&title_color=5EEAD4&text_color=C5E5DF&icon_color=2DD4BF&rank_icon=github"/>
+
+<img width="49%" src="https://streak-stats.demolab.com?user=arpbiswas04-coder&background=0B191D&border=205B57&stroke=205B57&ring=2DD4BF&fire=5EEAD4&currStreakNum=E0FFF5&sideNums=E0FFF5&currStreakLabel=5EEAD4&sideLabels=8EBAB4&dates=8EBAB4"/>
+
+<br/><br/>
+
+<img width="65%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=arpbiswas04-coder&layout=compact&bg_color=0B191D&border_color=205B57&title_color=5EEAD4&text_color=C5E5DF"/>
+
+</div>
+
+---
+
+## `04` — Landmarks
+
+<div align="center">
+
+<a href="https://github.com/arpbiswas04-coder/Vibecodethon">
+<img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=arpbiswas04-coder&repo=Vibecodethon&bg_color=0B191D&border_color=205B57&title_color=5EEAD4&text_color=C5E5DF&icon_color=2DD4BF"/>
+</a>
+<a href="https://github.com/arpbiswas04-coder/HACKARENA-HIT">
+<img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=arpbiswas04-coder&repo=HACKARENA-HIT&bg_color=0B191D&border_color=205B57&title_color=5EEAD4&text_color=C5E5DF&icon_color=2DD4BF"/>
+</a>
+<a href="https://github.com/arpbiswas04-coder/Smart-Parking-System">
+<img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=arpbiswas04-coder&repo=Smart-Parking-System&bg_color=0B191D&border_color=205B57&title_color=5EEAD4&text_color=C5E5DF&icon_color=2DD4BF"/>
+</a>
+<a href="https://github.com/arpbiswas04-coder/UIDAI-HACKATHON-2026">
+<img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=arpbiswas04-coder&repo=UIDAI-HACKATHON-2026&bg_color=0B191D&border_color=205B57&title_color=5EEAD4&text_color=C5E5DF&icon_color=2DD4BF"/>
+</a>
+
+</div>
+
+---
+
+## `05` — Tech Arsenal
+
+<div align="center">
+
+### Languages
+
+<img src="https://skillicons.dev/icons?i=python,cpp,js,html,css&theme=dark"/>
+
+### Artificial Intelligence & Machine Learning
+
+<img src="https://skillicons.dev/icons?i=py&theme=dark"/>
+
+### Development Tools
+
+<img src="https://skillicons.dev/icons?i=git,github&theme=dark"/>
+
+</div>
+
+---
+
+## `06` — Contribution Timeline
+
+<div align="center">
+
+<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=arpbiswas04-coder&bg_color=0B191D&color=5EEAD4&line=2DD4BF&point=E0FFF5&area=true&area_color=168C80&hide_border=true"/>
+
+</div>
+
+---
+
+## `07` — Contribution Snake
+
+<div align="center">
+
+<img width="100%" src="https://raw.githubusercontent.com/arpbiswas04-coder/arpbiswas04-coder/output/github-contribution-grid-snake-dark.svg"/>
+
+</div>
+
+---
+
+## `08` — Current Focus
+
+- Building intelligent, AI-powered applications.
+- Exploring Generative AI and autonomous agents.
+- Strengthening machine learning fundamentals.
+- Participating in hackathons and collaborative projects.
+- Transforming ideas into usable products.
+
+---
+
+<div align="center">
+
+### Let's build something meaningful.
+
+<a href="https://arpan-portfolio-snowy.vercel.app/">
+<img src="https://img.shields.io/badge/EXPLORE_MY_PORTFOLIO-0D3335?style=for-the-badge&logo=vercel&logoColor=5EEAD4"/>
+</a>
+
+<br/><br/>
+
+<sub>Designed to build. Driven by curiosity.</sub>
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:071316,50:0D4545,100:16A085&height=120&section=footer"/>
+
+</div>
