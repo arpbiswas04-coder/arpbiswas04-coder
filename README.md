@@ -1,29 +1,12 @@
-## 01 / Developer Identity
-
 ![Arpan Biswas - AI/ML Developer](assets/identity.svg)
-
-## 02 / Volt City
 
 ![Volt City - real contribution history](assets/city.svg)
 
-## 03 / Developer Telemetry
-
 ![Public GitHub statistics](assets/telemetry.svg)
 
-## 04 / Selected Works
+![Language Intelligence - public repository language byte distribution](assets/languages.svg)
 
-<p>
-<a href="https://github.com/arpbiswas04-coder/TEAM-B-HACK-4-HALDIA-VOYAGE"><img src="assets/project-1.svg" width="400" alt="TEAM-B-HACK-4-HALDIA-VOYAGE" /></a>
-<a href="https://github.com/arpbiswas04-coder/MatchVision-Codevoyage"><img src="assets/project-2.svg" width="400" alt="MatchVision-Codevoyage" /></a>
-<a href="https://github.com/arpbiswas04-coder/maitri_"><img src="assets/project-3.svg" width="400" alt="maitri_" /></a>
-<a href="https://github.com/arpbiswas04-coder/arpan-portfolio"><img src="assets/project-4.svg" width="400" alt="arpan-portfolio" /></a>
-</p>
-
-## 05 / Activity Signal
-
-![Daily contributions](assets/activity.svg)
-
-## 06 / Establish Connection
+![Historical daily contributions](assets/activity.svg)
 
 ![Establish connection](assets/connect.svg)
 
@@ -33,4 +16,4 @@
 
 
 
-_Last generated: 2026-12-05 18:47 UTC_
+_Last generated: 2026-12-05 19:05 UTC_

@@ -9,8 +9,8 @@ import generate as g
 def main():
     config=json.loads((g.ROOT/'dashboard.json').read_text(encoding='utf-8'))
     user=g.os.getenv('PROFILE_USER','arpbiswas04-coder')
-    profile,repos,selected,languages,avatar=g.fetch(user,config)
-    files=g.render(profile,repos,selected,languages,avatar,config,user)
+    profile,repos,analyzed,languages,avatar=g.fetch(user,config)
+    files=g.render(profile,repos,analyzed,languages,avatar,config,user)
     ns={'s':'http://www.w3.org/2000/svg'}
     def labels(name):
         return [n.get('data-text',n.text) for n in ET.fromstring(files['assets/'+name+'.svg']).iter() if n.get('data-text') is not None or n.tag.endswith('}text')]
@@ -37,23 +37,30 @@ def main():
     for point,day in zip(points,days):
         expected_y=268-day['contributionCount']/max(1,peak['contributionCount'])*146
         assert abs(float(point[1])-expected_y)<=.0051
-    for i,repo in enumerate(selected,1):
-        assert not repo.get('private',True)
-        project_labels=labels(f'project-{i}')
-        assert str(repo['stargazers_count']) in project_labels
-        assert str(repo['forks_count']) in project_labels
-        langs=languages[repo['name']]
-        ring=ET.fromstring(files[f'assets/project-{i}.svg'])
-        segments=[n for n in ring.iter() if n.tag.endswith('}circle') and n.get('r')=='47']
-        ordered=sorted((v for v in langs.values() if v),reverse=True)
-        expected=ordered[:4]+([sum(ordered[4:])] if len(ordered)>4 else [])
-        assert len(segments)==len(expected)
-        for segment,value in zip(segments,expected):
-            assert math.isclose(float(segment.get('stroke-dasharray').split()[0])/(2*math.pi*47),value/sum(langs.values()),abs_tol=1e-9)
-
-        if sum(langs.values()):
-            assert f'{max(langs.values())/sum(langs.values()):.1%}' in labels(f'project-{i}')
-        assert repo['html_url'] in files['README.md']
+    # Independent byte sum and ring geometry check, including the Other bucket.
+    from collections import Counter
+    counts=Counter()
+    for repo in analyzed:
+        assert not repo['private'] and not repo['fork']
+        assert repo['owner']['login'].lower()==user.lower() and repo['name'].lower()!=user.lower()
+        counts.update(languages[repo['name']])
+    ordered=sorted(((k,v) for k,v in counts.items() if v),key=lambda item:(-item[1],item[0]))
+    expected=ordered[:6]+([('Other',sum(v for _,v in ordered[6:]))] if len(ordered)>6 else [])
+    root=ET.fromstring(files['assets/languages.svg'])
+    segments=[n for n in root.iter() if 'language-segment' in n.get('class','').split()]
+    assert len(segments)==len(expected)
+    for node,(name,value) in zip(segments,expected):
+        assert math.isclose(float(node.get('stroke-dasharray').split()[0])/(2*math.pi*102),value/sum(counts.values()),abs_tol=1e-9)
+        assert f'{value/sum(counts.values()):.2%}' in labels('languages')
+    assert not re.search(r'^#{1,6} ',files['README.md'],re.M)
+    assert not any('project-' in name for name in files)
+    again=g.render(profile,repos,analyzed,languages,avatar,config,user)
+    assert all(files[name]==again[name] for name in files if name.endswith('.svg'))
+    print('Language bytes:',json.dumps(dict(ordered)))
+    print('Public exclusions:',json.dumps({'forks':sum(r['fork'] for r in repos),'profile_repository':sum(r['name'].lower()==user.lower() for r in repos),'other_owner':sum(r['owner']['login'].lower()!=user.lower() for r in repos)}))
+    print(f'Repositories analyzed: {len(analyzed)}; excluded from returned public list: {len(repos)-len(analyzed)}; empty language responses: {sum(not sum(v.values()) for v in languages.values())}')
+    for name,value in ordered:
+        print(f'{name}: {value:,} bytes / {value/sum(counts.values()):.4%}')
     for name,content in files.items():
         if name.endswith('.svg'):
             from motion import validate
@@ -78,7 +85,7 @@ def main():
     g.publish(files)
     print(f'Live API validation passed: {len(cal["weeks"])} weeks, {len(days)} days, {cal["totalContributions"]} contributions.')
     print('Telemetry matches API:',dict(zip(['stars','commits','repositories','followers'],values)))
-    print('All SVG XML, image references, public repository URLs, language percentages and static fallback checks passed.')
+    print('All SVG XML, image references, contact URLs, language percentages and static fallback checks passed.')
 
 if __name__=='__main__':
     main()

@@ -35,17 +35,6 @@ class DashboardTests(unittest.TestCase):
         self.assertNotIn('contributions</title>',city)
         ET.fromstring(g.activity(days))
 
-    def test_project_escape_and_no_languages(self):
-        repo={'name':'A-very-long-name-'*9,'description':'<script> & "data" '*50,'stargazers_count':12,'forks_count':2}
-        for langs in ({},{'Python':75,'JavaScript':25}):
-            result=g.project(repo,langs,1,{})
-            ET.fromstring(result)
-            self.assertNotIn('<script>',result)
-            if langs:
-                self.assertIn('75.0%',result)
-            else:
-                self.assertIn('not available',result)
-
     def test_failed_fetch_preserves_existing_files(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)

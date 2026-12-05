@@ -41,7 +41,7 @@ jobs:
         run: python -m unittest discover -s scripts -p "test_*.py"
       - name: Commit only changed generated assets
         run: |
-          git add README.md assets/
+          git add -A -- README.md assets/
           if git diff --cached --quiet -- assets/; then
             echo 'Generated assets are unchanged; no commit needed.'
             exit 0

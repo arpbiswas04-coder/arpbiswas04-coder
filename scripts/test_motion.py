@@ -33,7 +33,7 @@ class MotionTests(unittest.TestCase):
         readme=(base/'README.md').read_text(encoding='utf-8')
         for name in re.findall(r'assets/[\w-]+\.svg',readme):
             self.assertTrue((base/name).is_file())
-        self.assertEqual(len(re.findall(r'<a href=',readme)),7)
+        self.assertEqual(len(re.findall(r'<a href=',readme)),3)
 
     def test_static_identity_keeps_single_role(self):
         root=ET.parse(Path(__file__).resolve().parents[1]/'assets/identity.svg').getroot()

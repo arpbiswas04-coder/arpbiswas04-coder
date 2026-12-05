@@ -1,21 +1,4 @@
 {
-  "featured_repositories": [],
-  "project_overrides": {
-    "TEAM-B-HACK-4-HALDIA-VOYAGE": {
-      "title": "Haldia Voyage",
-      "description": "Real-time collaborative whiteboard with shared rooms, drawing, undo/redo, and PNG export."
-    },
-    "Sanjeevani---Health-for-a-Better-Tomorrow": {
-      "title": "Sanjeevani"
-    },
-    "MatchVision-Codevoyage": {
-      "title": "MatchVision",
-      "description": "Football video analytics using computer vision to track players and the ball and analyze team performance."
-    },
-    "maitri_": {
-      "title": "Maitri"
-    }
-  },
   "technology_badges": [
     "Python",
     "AI / ML",

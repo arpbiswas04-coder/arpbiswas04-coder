@@ -101,16 +101,16 @@ def animate_svg(source,kind):
             masked(n,defs,'number-'+str(i),180,i*.16)
         for n in nodes:
             if n.tag==tag('g') and n.get('stroke'):effect(n,'light',-1.4)
-    elif kind.startswith('project-'):
-        delay=int(kind[-1])*.16
-        for i,n in enumerate(nodes):
-            if n.tag==tag('circle') and n.get('stroke-dasharray'):
-                effect(n,'draw',delay+i*.005,2);n.set('style',n.get('style')+';--length:'+n.get('stroke-dasharray').split()[1])
+    elif kind=='languages':
+        segments=[n for n in nodes if n.get('class')=='language-segment']
+        for i,n in enumerate(segments):
+            effect(n,'draw',i*.16,1.8)
+            n.set('style',n.get('style')+';--length:'+n.get('stroke-dasharray').split()[1])
+        for n in nodes:
+            if n.get('class')=='language-legend':effect(n,'enter',.3+int(n.get('data-rank'))*.16)
             if n.get('class')=='language-bar':
-                effect(n,'draw',delay+.5,2);n.set('style',n.get('style')+';--length:100')
-            if n.tag==tag('text'):effect(n,'enter',delay+float(n.get('y'))*.001)
-        border=ET.SubElement(body,tag('rect'),{'x':'2','y':'2','width':str(width-4),'height':str(height-4),'rx':'8','fill':'none','stroke':'#CCFF00','stroke-opacity':'.45','stroke-dasharray':'32 1368','pathLength':'1400','stroke-width':'1'})
-        effect(border,'perimeter',-delay*10)
+                effect(n,'draw',.5+int(n.get('data-rank'))*.16,2);n.set('style',n.get('style')+';--length:100')
+        particle(body,'M218 155A129 129 0 1 1 217.99 155',16,1)
     elif kind=='activity':
         for n in nodes:
             if n.tag==tag('path') and n.get('stroke')=='#CCFF00' and n.get('stroke-width')=='1.8':

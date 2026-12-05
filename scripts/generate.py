@@ -19,7 +19,6 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 P = dict(bg='#030014', secondary='#0D0A20', card='#141024', emerald='#CCFF00', cyan='#CCFF00', purple='#9693A8', gold='#E5FF7A', blue='#C2C0CC', text='#F4F4F8', muted='#9693A8', border='#242035')
-COLORS = ['#CCFF00','#C2C0CC','#9693A8','#66637B','#35471A']
 BOUNDS = []
 
 def esc(value):
@@ -126,28 +125,38 @@ def fetch(user, config):
     repos = []
     page = 1
     while True:
-        batch = request(f'https://api.github.com/users/{urllib.parse.quote(user)}/repos?per_page=100&page={page}',token)
+        batch = request(f'https://api.github.com/users/{urllib.parse.quote(user)}/repos?type=owner&per_page=100&page={page}',token)
         if not isinstance(batch,list):
             raise RuntimeError('Invalid repository response.')
         repos.extend(r for r in batch if not r.get('private',True))
         if len(batch)<100:
             break
         page += 1
-    eligible = [r for r in repos if not r['fork'] and r['name'].lower()!=user.lower()]
-    eligible.sort(key=lambda r:(r['stargazers_count'],r['pushed_at'] or ''),reverse=True)
-    selected = []
-    for name in config.get('featured_repositories',[]):
-        match = next((r for r in repos if name.lower() in (r['name'].lower(),r['full_name'].lower())),None)
-        if not match:
-            raise RuntimeError(f'Configured featured repository is not publicly available: {name}')
-        if match not in selected:
-            selected.append(match)
-    selected = selected or eligible[:4]
-    if len(selected)>4:
-        raise ValueError('Select at most four featured repositories.')
-    languages = {r['name']:request(r['languages_url'],token) for r in selected}
-    avatar = request(profile['avatarUrl'],binary=True)  # Never send API credentials to the avatar host.
-    return profile,repos,selected,languages,avatar
+    eligible=eligible_repositories(repos,user)
+    languages={r['name']:request(r['languages_url'],token) for r in eligible}
+    aggregate_languages(languages)  # Validate every response before rendering or publication.
+    avatar=request(profile['avatarUrl'],binary=True)
+    return profile,repos,eligible,languages,avatar
+
+def eligible_repositories(repos,user):
+    return sorted((r for r in repos if not r.get('private',True) and not r.get('fork',True)
+                   and r.get('owner',{}).get('login','').lower()==user.lower()
+                   and r['name'].lower()!=user.lower()),key=lambda r:r['name'].lower())
+
+def aggregate_languages(languages):
+    totals={}
+    for values in languages.values():
+        if not isinstance(values,dict):raise ValueError('Invalid language response')
+        for language,count in values.items():
+            if not isinstance(language,str) or type(count) is not int or count<0:
+                raise ValueError('Invalid language byte count')
+            if count:totals[language]=totals.get(language,0)+count
+    return sorted(totals.items(),key=lambda item:(-item[1],item[0]))
+
+def language_segments(languages):
+    totals=aggregate_languages(languages)
+    return totals[:6]+([('Other',sum(v for _,v in totals[6:]))] if len(totals)>6 else [])
+
 
 def calendar(profile):
     cal = profile['contributionsCollection']['contributionCalendar']
@@ -244,39 +253,39 @@ def telemetry(profile,repos):
     return svg('Developer telemetry / public GitHub statistics',258,b)
 
 
-def display_title(name):
-    return re.sub(r'[-_]+',' ',name).strip()
-
-def project(repo,langs,index,overrides):
-    if any(not isinstance(v,int) or v<0 for v in langs.values()):
-        raise ValueError('Invalid language byte counts.')
-    override=overrides.get(repo['name'],{})
-    title=override.get('title') or display_title(repo['name'])
-    description=override.get('description',repo['description']) or 'No repository description provided.'
-    b=f'<title>{esc(description)}</title>'+text(22,29,f'04 / SELECTED WORK {index:02}',12,P['emerald'],600)
-    b+='<path d="M392 51h22v22m0-22-24 24" fill="none" stroke="#CCFF00" stroke-width="1.5"/>'+multiline(22,84,title,360,32,2,P['text'],700)
-    b+=multiline(22,151,description,396,14,3)
-    b+=icon('star',22,220,P['gold'],.8)+text(49,236,repo['stargazers_count'],14)
-    b+=icon('fork',118,220,P['blue'],.8)+text(145,236,repo['forks_count'],14)
-    total=sum(langs.values()); ordered=sorted(((k,v) for k,v in langs.items() if v),key=lambda item:-item[1])
-    b+='<path d="M22 254H418" stroke="#242035"/>'
+def language_intelligence(languages,analyzed_count):
+    totals=aggregate_languages(languages);total=sum(v for _,v in totals)
+    segments=language_segments(languages)
+    colors=['#CCFF00','#B4CC65','#C2C0CC','#9693A8','#9C92C0','#7E8A9C','#85816E']
+    b=text(28,32,'04 / LANGUAGE INTELLIGENCE',12,P['emerald'])
+    b+=text(28,83,'Code composition.',38,P['text'],700)
+    b+=text(28,114,'Programming language distribution across public repositories.',15)
+    b+='<circle cx="218" cy="284" r="129" fill="none" stroke="#242035" stroke-width="1"/>'
     if total:
-        top=ordered[:4]+([('Other',sum(v for _,v in ordered[4:]))] if len(ordered)>4 else [])
-        offset=0; circumference=2*math.pi*47
-        for j,(label,value) in enumerate(top):
-            fraction=value/total
-            b+=f'<circle cx="82" cy="317" r="47" fill="none" stroke="{COLORS[j]}" stroke-width="8" stroke-dasharray="{fraction*circumference} {circumference}" stroke-dashoffset="{-offset}" transform="rotate(-90 82 317)"/>'
+        circumference=2*math.pi*102;offset=0
+        for i,(label,value) in enumerate(segments):
+            fraction=value/total;y=164+i*37
+            b+=f'<circle class="language-segment" cx="218" cy="284" r="102" fill="none" stroke="{colors[i]}" stroke-width="22" stroke-dasharray="{fraction*circumference} {circumference}" stroke-dashoffset="{-offset}" transform="rotate(-90 218 284)"><title>{esc(label)}: {value} bytes ({fraction:.4%})</title></circle>'
             offset+=fraction*circumference
-            b+=text(158,279+j*23,label,11,COLORS[j])+text(416,279+j*23,f'{fraction:.1%}',11,anchor='end')
-            b+=f'<path class="language-bar" d="M158 {285+j*23}h{180*fraction}" stroke="{COLORS[j]}" stroke-width="2" pathLength="100" stroke-dasharray="100 100"/>'
-        for i,line in enumerate(wrap(ordered[0][0],80,10,2)):
-            b+=text(82,300+i*13,line,10,P['text'],600,'middle')
-        b+=text(82,337,f'{ordered[0][1]/total:.1%}',19,P['cyan'],700,'middle')
+            b+=f'<g class="language-legend" data-rank="{i}">'
+            b+=text(400,y,f'{i+1:02}',11,P['muted'])+text(434,y,label,14,colors[i],600)+text(866,y,f'{fraction:.2%}',13,P['text'],400,'end')
+            b+=f'<path class="language-bar" data-rank="{i}" d="M434 {y+12}h{430*fraction}" stroke="{colors[i]}" stroke-width="3" pathLength="100" stroke-dasharray="100 100"/></g>'
+        name,value=totals[0]
+        for i,line in enumerate(wrap(name,150,17,2)):
+            b+=text(218,264+i*24,line,17,P['text'],600,'middle')
+        b+=text(218,324,f'{value/total:.2%}',34,P['emerald'],700,'middle')
+        b+=text(218,348,'OF LANGUAGE BYTES',10,anchor='middle')
     else:
-        b+=icon('repo',25,274,P['muted'],1.5)
-        b+=text(78,293,'Language data not available',16,P['text'],600)
-        b+=text(78,320,'No byte counts reported by GitHub.',13)
-    return svg('Project '+title,390,b,width=440)
+        b+='<circle cx="218" cy="284" r="102" fill="none" stroke="#242035" stroke-width="22"/>'
+        b+=text(218,281,'No language data',19,P['text'],600,'middle')
+        b+=text(218,309,'0 reported bytes',12,anchor='middle')
+        b+=text(400,254,'No language bytes reported.',21,P['text'],600)
+        b+=text(400,286,'Empty repositories are included in the count.',13)
+    b+='<path d="M28 437H872" stroke="#242035"/>'
+    b+=text(28,463,f'GITHUB LANGUAGE API / {analyzed_count} REPOSITORIES ANALYZED',11)
+    b+=text(872,463,f'{total:,} BYTES',11,P['emerald'],400,'end')
+    b+=text(28,488,'Repository byte counts, not skill level, coding hours or proficiency.',12)
+    return svg('Language Intelligence / public repository language bytes',510,b)
 
 
 def activity(days):
@@ -323,24 +332,15 @@ def contact_button(label):
     return svg('Visit '+label,60,b,width=206)
 
 
-def render(profile,repos,selected,languages,avatar,config,user):
+def render(profile,repos,analyzed,languages,avatar,config,user):
     cal,days=calendar(profile)
     assets={'identity':identity(avatar,config,profile,repos),'city':city(cal,days),'telemetry':telemetry(profile,repos),'activity':activity(days)}
-    for i,repo in enumerate(selected,1):
-        assets[f'project-{i}']=project(repo,languages[repo['name']],i,config.get('project_overrides',{}))
-    readme='## 01 / Developer Identity\n\n![Arpan Biswas - AI/ML Developer](assets/identity.svg)\n\n'
-    for heading,name,alt in [('02 / Volt City','city','Volt City - real contribution history'),('03 / Developer Telemetry','telemetry','Public GitHub statistics')]:
-        readme+=f'## {heading}\n\n![{alt}](assets/{name}.svg)\n\n'
-    readme+='## 04 / Selected Works\n\n'
-    readme+='<p>\n'
-    for i,repo in enumerate(selected,1):
-        # Restrict links to the public repository path from GitHub, and use a static alt label.
-        expected=f'https://github.com/{repo["full_name"]}'
-        if repo['html_url']!=expected or repo.get('private',True):
-            raise ValueError('Invalid or non-public repository link.')
-        readme+=f'<a href="{esc(expected)}"><img src="assets/project-{i}.svg" width="400" alt="{esc(repo["name"])}" /></a>\n'
-    readme+='</p>\n\n'
-    readme+='## 05 / Activity Signal\n\n![Daily contributions](assets/activity.svg)\n\n## 06 / Establish Connection\n\n'
+    assets['languages']=language_intelligence(languages,len(analyzed))
+    readme='![Arpan Biswas - AI/ML Developer](assets/identity.svg)\n\n'
+    readme+='![Volt City - real contribution history](assets/city.svg)\n\n'
+    readme+='![Public GitHub statistics](assets/telemetry.svg)\n\n'
+    readme+='![Language Intelligence - public repository language byte distribution](assets/languages.svg)\n\n'
+    readme+='![Historical daily contributions](assets/activity.svg)\n\n'
     assets['connect']=connect()
     readme+='![Establish connection](assets/connect.svg)\n\n'
     links={'GitHub':f'https://github.com/{user}',**config.get('links',{})}
@@ -353,11 +353,9 @@ def render(profile,repos,selected,languages,avatar,config,user):
         readme+=f'<a href="{esc(url)}"><img src="assets/{name}.svg" width="180" alt="Visit {label}" /></a>\n'
     readme+='\n'
     readme+=f'\n\n_Last generated: {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC_\n'
-    preview='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arpan Biswas · Dashboard preview</title><style>body{margin:0;background:#030014;color:#f4f4f8;font:15px Segoe UI,Arial,sans-serif}main{max-width:850px;margin:40px auto;padding:0 20px}img{display:block;max-width:100%;height:auto;margin:12px 0 22px}main>img{width:100%}main>a{display:inline-block;margin-right:8px}p{display:flex;flex-wrap:wrap;gap:12px;max-width:812px}p a{flex:1 1 340px}p img{width:100%;margin:0}h2{font-family:monospace;color:#9693a8;font-size:13px;font-weight:500;margin-top:32px}a{color:#ccff00}footer{padding:20px 0 40px;color:#9693a8}</style><main>'
+    preview='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arpan Biswas · Dashboard preview</title><style>body{margin:0;background:#030014;color:#f4f4f8;font:15px Segoe UI,Arial,sans-serif}main{max-width:850px;margin:40px auto;padding:0 20px}img{display:block;max-width:100%;height:auto;margin:12px 0 22px}main>img{width:100%}main>a{display:inline-block;margin-right:8px}a{color:#ccff00}footer{padding:20px 0 40px;color:#9693a8}</style><main>'
     for line in readme.splitlines():
-        if line.startswith('## '):
-            preview+=f'<h2>{esc(line[3:])}</h2>'
-        elif line.startswith('<p>') or line.startswith('</p>') or line.startswith('<a href='):
+        if line.startswith('<a href='):
             preview+=line
         elif '](assets/' in line:
             name=re.search(r'\(assets/([\w-]+)\.svg\)',line).group(1)
@@ -373,8 +371,14 @@ def render(profile,repos,selected,languages,avatar,config,user):
     return files
 
 def publish(files):
+    files=dict(files)
+    # Remove only the four retired generated cards, within the same rollback transaction.
+    for i in range(1,5):
+        name=f'assets/project-{i}.svg'
+        if (ROOT/name).is_file():files[name]=None
+
     # A successful no-op refresh must not churn the README timestamp.
-    svg_files={name:content for name,content in files.items() if name.endswith('.svg')}
+    svg_files={name:content for name,content in files.items() if name.endswith('.svg') and content is not None}
     if svg_files and all((ROOT/name).exists() and (ROOT/name).read_text(encoding='utf-8')==content for name,content in svg_files.items()):
         readme=ROOT/'README.md'
         if readme.exists() and 'README.md' in files:
@@ -389,14 +393,16 @@ def publish(files):
         staging=Path(folder); originals={}
         for name,content in files.items():
             target=staging/name; target.parent.mkdir(parents=True,exist_ok=True)
-            target.write_text(content,encoding='utf-8')
+            if content is not None:target.write_text(content,encoding='utf-8')
             old=ROOT/name
             originals[name]=old.read_bytes() if old.exists() else None
         changed=[]
         try:
             for name in files:
                 target=ROOT/name; target.parent.mkdir(parents=True,exist_ok=True)
-                os.replace(staging/name,target); changed.append(name)
+                if files[name] is None:target.unlink()
+                else:os.replace(staging/name,target)
+                changed.append(name)
         except OSError:
             for name in reversed(changed):
                 target=ROOT/name
